@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附属高校校内</title>
+
+<style>
+body{
+    margin:0;
+    font-family:sans-serif;
+    text-align:center;
+    background:#f8f9fa;
+}
+
+.screen{
+    display:none;
+    min-height:100vh;
+    padding:40px 20px;
+    box-sizing:border-box;
+}
+
+.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.arrow{
+    font-size:120px;
+    margin:20px;
+}
+
+h1{
+    font-size:2em;
+}
+
+p{
+    font-size:1.3em;
+    max-width:500px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:1.2em;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 画面1 -->
+<div id="screen1" class="screen active">
+    <h1>目的地を選択してください</h1>
+　　<img src="koko1.png">
+    <button onclick="nextScreen(2)">校舎1階</button>
+　　<button onclick="nextScreen(3)">校舎2階</button>
+　　<button onclick="nextScreen(4)">校舎3階</button>
+　　<button onclick="nextScreen(5)">体育館・グラウンド</button>
+</div>
+
+<!-- 画面2 -->
+<div id="screen2" class="screen">
+    <h1>校舎1階</h1>
+　　<img src="koko11.png">
+    <p>校舎1階には以下の建物があります</p>
+    <button onclick="nextScreen(2)">調理室</button>
+　　<button onclick="nextScreen(3)">職員室</button>
+　　<button onclick="nextScreen(4)">会議室・応接室</button>
+　　<button onclick="nextScreen(5)">生物室・被服室</button>
+　  <button onclick="nextScreen(1)">前に戻る</button>
+</div>
+
+<!-- 画面3 -->
+<div id="screen3" class="screen">
+    <h1>校舎2階</h1>
+　　<img src="koko11.png">
+    <p>校舎2階には以下の建物があります</p>
+    <button onclick="nextScreen(2)">合併室・コンピューター室</button>
+　　<button onclick="nextScreen(3)">1年生教室</button>
+　　<button onclick="nextScreen(4)">2年生教室</button>
+　　<button onclick="nextScreen(5)">化学室</button>
+    <button onclick="nextScreen(1)">前に戻る</button>
+</div>
+
+<!-- 画面4 -->
+<div id="screen4" class="screen">
+    <h1>第3校舎</h1>
+　　<img src="koko11.png">
+　　<p>校舎3階には以下の建物があります</p>
+    <button onclick="nextScreen(2)">多目的室・音楽室</button>
+　　<button onclick="nextScreen(3)">書道室</button>
+　　<button onclick="nextScreen(4)">3年生教室</button>
+　　<button onclick="nextScreen(5)">物理室・演習室</button>
+    <button onclick="nextScreen(1)">前に戻る</button>
+</div>
+
+<!-- 画面5 -->
+<div id="screen5" class="screen">
+    <h1>体育館・グラウンド</h1>
+　　<img src="koko12.png">
+　　<p>右に曲がってください。職員室を通り過ぎると階段が見えます。その左の扉から出るとグラウンドにつきます。階段を過ぎて調理室を左に曲がると体育館につきます。</p>
+    <button onclick="nextScreen(1)">前に戻る</button>
+</div>
+
+
+<script>
+function nextScreen(num){
+    document.querySelectorAll(".screen").forEach(
+        s => s.classList.remove("active")
+    );
+
+    document
+      .getElementById("screen"+num)
+      .classList.add("active");
+}
+</script>
+
+</body>
+</html>
